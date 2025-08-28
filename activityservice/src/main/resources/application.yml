@@ -6,6 +6,11 @@ spring:
       uri: mongodb://localhost:27017
       database: ${DB_NAME:ai_activity_fitness}
 eureka:
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
   client:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
