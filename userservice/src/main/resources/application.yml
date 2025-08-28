@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fitness_user_service
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:CodeBreaker911}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
