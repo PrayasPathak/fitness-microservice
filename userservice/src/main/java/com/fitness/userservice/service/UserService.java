@@ -17,6 +17,7 @@ public class UserService {
             User existingUser = userRepository.findByEmail(request.getEmail());
             UserResponse response = new UserResponse();
             response.setId(existingUser.getId());
+            response.setKeycloakId(existingUser.getKeycloakId());
             response.setEmail(existingUser.getEmail());
             response.setPassword(existingUser.getPassword());
             response.setFirstName(existingUser.getFirstName());
@@ -28,6 +29,7 @@ public class UserService {
 
         User user = new User();
         user.setEmail(request.getEmail());
+        user.setKeycloakId(request.getKeycloakId());
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPassword(request.getPassword());
@@ -35,6 +37,7 @@ public class UserService {
         User savedUser = userRepository.save(user);
         UserResponse response = new UserResponse();
         response.setId(savedUser.getId());
+        response.setKeycloakId(savedUser.getKeycloakId());
         response.setEmail(savedUser.getEmail());
         response.setPassword(savedUser.getPassword());
         response.setFirstName(savedUser.getFirstName());
