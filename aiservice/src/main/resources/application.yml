@@ -18,6 +18,10 @@ spring:
 kafka:
   topic:
     name: activity-events
+gemini:
+  api:
+    url: ${GEMINI_API_URL}
+    key: ${GEMINI_API_KEY}
 eureka:
   instance:
     prefer-ip-address: true
