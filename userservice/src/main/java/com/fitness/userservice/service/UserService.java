@@ -1,8 +1,8 @@
-package com.fitness.userservice.services;
+package com.fitness.userservice.service;
 
-import com.fitness.userservice.controller.UserResponse;
+import com.fitness.userservice.dto.UserResponse;
 import com.fitness.userservice.dto.RegisterRequest;
-import com.fitness.userservice.models.User;
+import com.fitness.userservice.model.User;
 import com.fitness.userservice.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,13 +13,25 @@ public class UserService {
     private final UserRepository userRepository;
 
     public UserResponse register(RegisterRequest request) {
-        if(userRepository.existsByEmail(request.getEmail()))
-            throw new RuntimeException("Email already in use");
+        if(userRepository.existsByEmail(request.getEmail())){
+            User existingUser = userRepository.findByEmail(request.getEmail());
+            UserResponse response = new UserResponse();
+            response.setId(existingUser.getId());
+            response.setEmail(existingUser.getEmail());
+            response.setPassword(existingUser.getPassword());
+            response.setFirstName(existingUser.getFirstName());
+            response.setLastName(existingUser.getLastName());
+            response.setCreatedAt(existingUser.getCreatedAt());
+            response.setUpdatedAt(existingUser.getUpdatedAt());
+            return response;
+        }
+
         User user = new User();
         user.setEmail(request.getEmail());
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPassword(request.getPassword());
+
         User savedUser = userRepository.save(user);
         UserResponse response = new UserResponse();
         response.setId(savedUser.getId());
@@ -47,6 +59,6 @@ public class UserService {
     }
 
     public Boolean existByUserId(String userId) {
-        return userRepository.existsById(userId);
+        return userRepository.existsByKeycloakId(userId);
     }
 }
