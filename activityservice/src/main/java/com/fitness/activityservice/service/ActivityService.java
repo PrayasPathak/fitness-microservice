@@ -55,10 +55,3 @@ public class ActivityService {
         return response;
     }
 }
-/*
-2025-08-28T14:53:15.746+05:45 ERROR 10208 --- [activity-service] [nio-8082-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.web.reactive.function.client.WebClientRequestException: Failed to resolve 'Viper.mshome.net' [A(1), AAAA(28)] after 6 queries ] with root cause
-
-io.netty.resolver.dns.DnsErrorCauseException: Query failed with NXDOMAIN
-	at io.netty.resolver.dns.DnsResolveContext.onResponse(..)(Unknown Source) ~[netty-resolver-dns-4.1.124.Final.jar:4.1.124.Final]
-
-* */
