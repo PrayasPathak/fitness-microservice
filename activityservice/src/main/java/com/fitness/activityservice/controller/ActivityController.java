@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/activities")
 @AllArgsConstructor
@@ -19,5 +21,10 @@ public class ActivityController {
             @RequestHeader("X-USER-ID") String userId) {
         request.setUserId(userId);
         return ResponseEntity.ok(activityService.trackActivity(request));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ActivityResponse>> getUserActivities(@RequestHeader("X-USER-ID")String userId){
+        return ResponseEntity.ok(activityService.getUserActivities(userId));
     }
 }
